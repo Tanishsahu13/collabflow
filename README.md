@@ -4,6 +4,8 @@
 >
 > **This edition is fully self-contained:** one Docker container with its own server and database. No Supabase, no Vercel, no external service account — it runs anywhere Docker runs, and your data lives in a single SQLite file on your own machine/server.
 
+**Credits:** Conceived, designed and architected by **Rahil Sahu** ([@RahilSahu](https://github.com/RahilSahu)). Developed and built by **Tanish Sahu** ([@Tanishsahu13](https://github.com/Tanishsahu13)). See [ARCHITECTURE.md](ARCHITECTURE.md) for the product vision and design.
+
 ## Features
 
 - ⚡ **Quick Add** — title is the *only* mandatory field; date auto-fills, status defaults to Pending, **Save & Add Another** for rapid-fire logging, **Save as Completed** for things already done
@@ -157,9 +159,13 @@ Browser ──► Node server (server/index.js, one process)
 - **projects** — `id, user_id (creator, nullable), team_id (nullable — set = shared team project), project_name, description, start_date, end_date, status (active/completed/archived), remarks, created_at, updated_at`
 - **tasks** — `id, user_id (actual creator), project_id (nullable), title, description, remarks, status (pending/in_progress/completed), task_date, start_date, due_date, completed_at, created_at, updated_at`
 
-## Author
+## Credits
 
-Built by **Tanish Sahu** ([@Tanishsahu13](https://github.com/Tanishsahu13)) — a personal productivity project, designed to be simple on the surface and powerful underneath.
+**Idea, Product Design & Architecture: Rahil Sahu** ([@RahilSahu](https://github.com/RahilSahu))
+CollabFlow was Rahil's idea. He defined the product vision (recording an activity should take 3-5 seconds), the feature set, the user experience, the roles-and-teams model, and the self-contained system architecture documented in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+**Development: Tanish Sahu** ([@Tanishsahu13](https://github.com/Tanishsahu13))
+Tanish developed and built the application: the React frontend, the Node server and REST API, the SQLite data layer, authentication with TOTP 2FA, and the Docker packaging.
 
 ## License
 
